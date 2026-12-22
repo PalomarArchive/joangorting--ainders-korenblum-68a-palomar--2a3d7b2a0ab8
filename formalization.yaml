@@ -75,9 +75,15 @@ sources:
     id: "https://github.com/rpinho/korenblum-c68-certificate/tree/9d48de64987911f5a07a397323345be8b97770a8"
     type: "other"
     location: "https://github.com/rpinho/korenblum-c68-certificate/tree/9d48de64987911f5a07a397323345be8b97770a8"
-    relationship: "background"
+    relationship: "adapts"
     author_endorsement: "not-contacted"
-    note: "Covering-strip Schwarz-Pick approach avoiding elliptic/theta functions."
+    note: >-
+      Adapts the elementary covering-strip Schwarz-Pick strategy (lifting holomorphic
+      contractions on the annulus A(c, 1) to the upper half-plane via the exponential
+      universal covering map to avoid elliptic/theta functions) in
+      Korenblum68a/StripDistance.lean to prove the cross-multiplied chord inequality and
+      betaStrip contraction factor used by Korenblum68a/CircleShared.lean; implemented
+      clean-room in Lean 4.36.0 with no code or certificate data copied.
   - title: "A lower bound on Korenblum's constant"
     authors:
       - "Chunjie Wang"
@@ -220,9 +226,11 @@ review:
     README asterisk wording, and shared multiline axiom-gate parser prior to Round-3; the
     isolated Round-3 audit by claude-opus-5-6 on the frozen release files and fresh
     multi-kernel receipts signed off (0 BLOCKER, 0 MAJOR), with all 16/16 Lean source files
-    100% byte-identical across RC2, RC3, and this release. Palomar's own Linux x86_64
-    sandboxed mechanical verification and automated editorial review take place before the
-    registration decision and are separate from these pre-submission checks.
+    100% byte-identical across RC2, RC3, v1.0.0, and this v1.0.1 release (which clarifies
+    the Pinho 2026 covering-strip source relationship in metadata and attribution only).
+    Palomar's own Linux x86_64 sandboxed mechanical verification and automated editorial
+    review take place before the registration decision and are separate from these
+    pre-submission checks.
 
 alignment:
   namespace: "Korenblum68a"

@@ -23,8 +23,12 @@ The mathematical framework formalized and adapted here builds on the following l
 4. **Ricardo Pinho (2026)**, *A covering-strip and moment certificate for Korenblum's
    constant* (`[Pin2026]`, MIT,
    `https://github.com/rpinho/korenblum-c68-certificate/tree/9d48de64987911f5a07a397323345be8b97770a8`)
-   — demonstrated the elementary covering-strip Schwarz–Pick bound on the annulus without
-   elliptic/theta functions.
+   — introduced the elementary covering-strip Schwarz–Pick strategy on the annulus
+   without elliptic/theta functions. `Korenblum68a/StripDistance.lean` adapts this
+   covering-strip Schwarz–Pick strategy (lifting contractions on $A(c, 1)$ to the upper
+   half-plane via the exponential covering map to obtain the cross-multiplied chord
+   inequality and `betaStrip` contraction factor used in `Korenblum68a/CircleShared.lean`),
+   implemented clean-room in Lean 4.36.0 with no code or certificate data copied.
 5. **Intermediate unrefereed moment-duality improvements (background):**
    - `[Pat2026]` V. Patankar (`0.446*`):
      `https://github.com/vidigoat/optimization-records/tree/1a76f9dd053d51cce531b57b2ad5a68e3205ca75/tao/certificates/c68`
