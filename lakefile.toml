@@ -1,0 +1,28 @@
+name = "korenblum_68a_palomar"
+version = "0.1.0"
+description = "Machine-checked Lean 4.36.0 lower bound for Korenblum constant C_68a on Bergman space A^2(D)"
+license = "MIT"
+keywords = ["math", "complex-analysis", "bergman-space", "korenblum-constant", "moment-duality"]
+defaultTargets = ["Korenblum68a", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Korenblum68a"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

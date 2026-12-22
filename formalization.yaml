@@ -1,0 +1,241 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Korenblum68a: Machine-Checked Bounds 211/400 <= C_68 <= 1/sqrt(2) on Korenblum's Constant"
+  description: >-
+    Self-contained, clean-room Lean 4.36.0 and Mathlib v4.36.0 formalization by Anders
+    Houlberg proving KorenblumAdmissible (211/400), 211/400 <= korenblumConst, and
+    211/400 <= korenblumConst /\ korenblumConst <= 1/sqrt(2) for Korenblum's constant
+    C_68 on the Bergman space A^2(D) (teorth/optimizationproblems constant 68a). Formalizes
+    from first principles the Bergman A^2(D) Parseval identity, Wikstrom's annular
+    Hardy-space kernel inequality (Theorem 1.2), a conditional chord-based circle-sharing
+    estimate instantiated with an elementary covering-strip Schwarz-Pick bound, and the
+    finite-atomic-plus-Lebesgue-tail hybrid moment-duality criterion, combined with a
+    clean-room exact-integer certificate (28 radial atoms, 423 banded kernel atoms in 15
+    chunks, 81 degree-6 and 60 degree-8 alternating-Taylor Bernstein blocks, and analytic
+    tails) verified inside Lean's kernel (Boolean checks and QFrac rational enclosures via
+    `by decide`, elementary transcendental step bounds combining `by decide` and `norm_num`)
+    with zero sorry in Solution, zero native_decide, zero Float, zero set_option
+    maxHeartbeats/maxRecDepth overrides, and standard axioms only.
+  authors:
+    - "Anders Houlberg"
+  license: "MIT"
+  responsible_maintainers:
+    - "Anders Houlberg"
+
+classification:
+  arxiv:
+    - "math.CV"
+    - "math.FA"
+    - "math.OC"
+  msc2020:
+    - "30H20"
+    - "30C80"
+    - "47B38"
+
+sources:
+  - title: "Optimization Problems: Constant 68a (Korenblum's constant)"
+    authors:
+      - "Terence Tao"
+    id: "https://teorth.github.io/optimizationproblems/constants/68a.html"
+    type: "other"
+    location: "https://teorth.github.io/optimizationproblems/constants/68a.html"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Reference entry defining Korenblum's constant C_68 and recording prior unstarred (0.4263) and starred unrefereed (up to 0.527551*) bounds."
+  - title: "Contractive multipliers on annular Hardy spaces and Korenblum's constant"
+    authors:
+      - "Frank Wikstrom"
+    id: "arXiv:2611.39110"
+    type: "paper"
+    location: "https://arxiv.org/abs/2611.39110"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Formalizes Theorem 1.2 (annular Hardy-space kernel inequality) from first principles
+      and adapts the hybrid moment-duality proof architecture in Lean 4.36.0: uses a
+      conditional chord-based circle-sharing estimate instantiated with an elementary
+      covering-strip Schwarz-Pick bound (weaker than Wikstrom's sharp elliptic/theta
+      Proposition 4.6 factor), a finite-atomic-plus-Lebesgue-tail specialization of Theorem
+      5.1, and a clean-room exact-integer certificate for c = 211/400 = 0.5275 (28 radial
+      and 423 kernel atoms; does not formalize Wikstrom's 0.52755 theorem or certificate).
+  - title: "Moment duality and an improved lower bound for Korenblum's constant"
+    authors:
+      - "Frank Wikstrom"
+    id: "arXiv:2607.17748"
+    type: "paper"
+    location: "https://arxiv.org/abs/2607.17748"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Standing unstarred lower bound 0.4263 via moment duality."
+  - title: "A covering-strip and moment certificate for Korenblum's constant"
+    authors:
+      - "Ricardo Pinho"
+    id: "https://github.com/rpinho/korenblum-c68-certificate/tree/9d48de64987911f5a07a397323345be8b97770a8"
+    type: "other"
+    location: "https://github.com/rpinho/korenblum-c68-certificate/tree/9d48de64987911f5a07a397323345be8b97770a8"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Covering-strip Schwarz-Pick approach avoiding elliptic/theta functions."
+  - title: "A lower bound on Korenblum's constant"
+    authors:
+      - "Chunjie Wang"
+    id: "https://doi.org/10.1090/proc/17112"
+    type: "paper"
+    location: "https://doi.org/10.1090/proc/17112"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Published lower bound 0.3554 (Proc. Amer. Math. Soc. 153, 2025)."
+  - title: "A maximum principle for the Bergman space"
+    authors:
+      - "Boris Korenblum"
+    id: "https://doi.org/10.5565/PUBLMAT_35291_12"
+    type: "paper"
+    location: "https://doi.org/10.5565/PUBLMAT_35291_12"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Original formulation of the Korenblum maximum principle in A^2(D) (Publ. Mat. 35, 1991, pp. 479-486)."
+  - title: "Exact rational/integer certificate for C_68a"
+    authors:
+      - "Nakul Tiruviluamala"
+    id: "https://github.com/theslyprofessor/opt-certs-2026-12/tree/059163751e408b5b9ebebb0ce750ddda023480d0/C_68a_v2"
+    type: "other"
+    location: "https://github.com/theslyprofessor/opt-certs-2026-12/tree/059163751e408b5b9ebebb0ce750ddda023480d0/C_68a_v2"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Prior unrefereed standalone zero-float rational certificate (0.527551*); cited as background only, no code or data copied."
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Google Gemini (Antigravity CLI, Neon)"
+        - "claude-opus-5-6"
+      framework: "Antigravity CLI + Claude Code"
+      tool_setup: >-
+        Human-directed clean-room Lean 4.36.0 proof engineering, column-normalized HiGHS LP
+        certificate synthesis, and exact-integer Bernstein block packing authored primarily
+        with Google Gemini (Antigravity CLI, Neon), with early Phase-1 architectural and
+        definition consultation using claude-opus-5-6 (Claude Code), followed by strict
+        multi-kernel verification (lake --wfail build, leanchecker --fresh, leanexport,
+        nanoda_bin, con-ron --verified, local unsandboxed macOS lake comparator, external
+        Fidelity.lean harness, and hardened adversarial negative controls).
+  notes: >-
+    Directed and maintained by Anders Houlberg (ORCID 0009-0001-5943-3957,
+    anders@ainders.dk, Ainders Math Lab, Copenhagen), who oversaw problem selection,
+    workflow supervision, theorem statements, provenance documentation, and release review
+    (author oversight is not an independent mathematical peer review). All proof terms are
+    machine-checked by Lean 4.36.0 with zero sorry in Solution, zero
+    native_decide/ofReduceBool/unsafe/partial/extern/Float, zero set_option overrides, and
+    strictly the three standard axioms [propext, Classical.choice, Quot.sound].
+
+status:
+  scope: >-
+    Proves Korenblum68a.korenblum_admissible_5275 (KorenblumAdmissible (211/400)),
+    Korenblum68a.korenblum_const_ge_5275 (211/400 <= korenblumConst), and
+    Korenblum68a.korenblum_const_bounds_68a (211/400 <= korenblumConst /\ korenblumConst <= 1/sqrt(2))
+    in Lean 4.36.0 with Mathlib v4.36.0. The only sorry stubs in the repository are the
+    three challenge theorem declarations in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "Korenblum68a.korenblum_admissible_5275"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "Korenblum68a.korenblum_const_ge_5275"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "Korenblum68a.korenblum_const_bounds_68a"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    All five definitions in namespace Korenblum68a (unitDisk, bergmanNormSq, MemBergman,
+    KorenblumAdmissible, korenblumConst) match the canonical textbook definition of
+    Korenblum's constant on A^2(D) in teorth/optimizationproblems constants/68a.md:
+    unitDisk = Metric.ball 0 1, bergmanNormSq f = (1/pi) * lintegral_D |f(z)|^2 dA(z) in
+    ENNReal, MemBergman f requires DifferentiableOn C f unitDisk and bergmanNormSq f < top,
+    KorenblumAdmissible c requires bergmanNormSq f <= bergmanNormSq g whenever |f(z)| <= |g(z)|
+    on c < |z| < 1, and korenblumConst = sSup {c | 0 < c /\ c < 1 /\ KorenblumAdmissible c}.
+    Minor formulation details relative to constants/68a.md: (1) KorenblumAdmissible
+    quantifies over f, g in A^2(D) (MemBergman f and MemBergman g) rather than all analytic
+    functions with extended norms, which is mathematically equivalent because ||g||_2 = inf
+    makes the inequality trivial and otherwise annular domination plus inner-disk continuity
+    forces f in A^2(D); (2) korenblumConst is defined via sSup over c in (0, 1) without
+    formally proving attainment of the maximum; and (3) norm comparison uses squared norms
+    bergmanNormSq f <= bergmanNormSq g, which is equivalent to ||f||_2 <= ||g||_2 on finite
+    nonnegative norms. Within this repository, Korenblum68a/Sanity.lean verifies non-vacuity
+    (not KorenblumAdmissible 1), downward monotonicity (korenblumAdmissible_anti), exact
+    Bergman norm of linear monomials z |-> a * z (bergmanNormSq_mul_id), and the elementary
+    upper bound korenblumConst <= 1/sqrt(2) (weaker than Wang's published 0.6778994).
+    An external verification harness (Fidelity.lean, not bundled in this package) checks
+    unitDisk = {z | ||z|| < 1}, squared-vs-unsquared norm equivalence, exact norms on z |-> 1
+    and z |-> z, and exact rational comparisons 0.3554 < 0.4263 < 211/400 < 1/sqrt(2).
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "OpenAI Codex (gpt-6.3-astra, xhigh; isolated zero-prior-context blind pre-submission audit, zero authoring role)"
+    - "Anthropic Claude (claude-opus-5-6; isolated zero-prior-context blind pre-submission audit; note: claude-opus-5-6 was also consulted during Phase-1 planning so only gpt-6.3-astra is strictly cross-family independent of authoring)"
+  notes: >-
+    No independent external human peer review of the mathematics was completed prior to
+    submission. Anders Houlberg directed the project, supervised the workflow, and reviewed
+    theorem statements and release artifacts. Pre-submission verification consists of:
+    (1) local clean-project-build Lean 4.36.0 multi-kernel checks across three distinct
+    kernel implementations (Lean 4.36.0 / leanchecker --fresh / local unsandboxed macOS lake
+    comparator, nanoda_bin, and con-ron --verified --jobs=2), strict axiom check,
+    cross-export structural agreement, external Fidelity.lean checks, and 6/6 hardened
+    adversarial negative controls; and (2) isolated zero-prior-context blind hostile audits
+    by both gpt-6.3-astra (xhigh; independent model family, zero authoring involvement,
+    which also replayed the exports in Lean4Lean and con-leche --verified, totaling five
+    distinct kernel implementations) and claude-opus-5-6 (isolated audit context; model
+    family previously consulted during Phase-1 planning). Round-1 audits found 0 BLOCKER
+    findings across all mathematical and Lean proof modules and identified metadata/harness
+    defects (Korenblum DOI, Wikstrom source relationship wording, stale lake-manifest.json
+    root name, Fidelity attribution, and confounded low-degree negative control). Round-2
+    audit by gpt-6.3-astra (xhigh) signed off (0 BLOCKER, 0 MAJOR); Round-2 audit by
+    claude-opus-5-6 flagged the omitted primary Antigravity/Gemini authoring model entry in
+    automation.models, which was resolved together with the comparator translation note,
+    README asterisk wording, and shared multiline axiom-gate parser prior to Round-3; the
+    isolated Round-3 audit by claude-opus-5-6 on the frozen release files and fresh
+    multi-kernel receipts signed off (0 BLOCKER, 0 MAJOR), with all 16/16 Lean source files
+    100% byte-identical across RC2, RC3, and this release. Palomar's own Linux x86_64
+    sandboxed mechanical verification and automated editorial review take place before the
+    registration decision and are separate from these pre-submission checks.
+
+alignment:
+  namespace: "Korenblum68a"
+  statements:
+    - source: "Admissibility of c = 211/400 = 0.5275 for Korenblum's maximum principle on A^2(D)"
+      lean: "Korenblum68a.korenblum_admissible_5275"
+      module: "Solution"
+      status: "proved"
+    - source: "Lower bound 211/400 <= C_68 on Korenblum's constant"
+      lean: "Korenblum68a.korenblum_const_ge_5275"
+      module: "Solution"
+      status: "proved"
+    - source: "Combined lower and elementary upper bounds 211/400 <= C_68 <= 1/sqrt(2)"
+      lean: "Korenblum68a.korenblum_const_bounds_68a"
+      module: "Solution"
+      status: "proved"
